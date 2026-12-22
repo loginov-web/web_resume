@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Добро пожаловать на мой сайт-портфолио: как здесь всё устроено — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Добро пожаловать на мой сайт-портфолио: как здесь всё устроено</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/dobro-pozhalovat.webp" class="article-image"
+                            alt="кот-космонавт машет лапой">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>Привет! Вы находитесь на моём личном сайте-портфолио. Мне хотелось сделать не просто сухую
+                            страницу-визитку с перечислением навыков, а живую площадку, где можно сразу посмотреть на
+                            мою работу в действии, почитать заметки и немного отвлечься.</p>
+
+                        <p>Этот проект я собрал с нуля как свою творческую лабораторию. Внутри всё устроено максимально
+                            просто и быстро — никаких громоздких серверных систем, только чистый код и внимание к
+                            деталям интерфейса.</p>
+
+                        <h2>Что интересного есть на сайте?</h2>
+                        <ul>
+                            <li><strong>Два настроения интерфейса:</strong> в правом верхнем углу можно переключать
+                                оформление между спокойной тёмной темой и тёплой палитрой «Золотой закат Марса». А для
+                                праздничного настроения в шапке висит интерактивная гирлянда, которую при желании легко
+                                выключить или убрать совсем.</li>
+                            <li><strong>Блог с мгновенным поиском:</strong> здесь я делюсь заметками о разработке,
+                                личном опыте и увлечениях. Все статьи ищутся и фильтруются по темам мгновенно прямо в
+                                браузере, а длинные посты удобно читать благодаря индикатору прогресса сверху и
+                                переключателю вида между плиткой и списком.</li>
+                            <li><strong>Игровой зал (для ПК):</strong> пожалуй, самая необычная часть резюме. Я написал
+                                шесть классических мини-игр прямо в браузере — от «Змейки» и «Тенниса» до небольшого
+                                платформера «Завод» с уровнями и боссами. Отличный способ проверить реакцию и заодно
+                                посмотреть, как работает игровая логика на чистом JavaScript.</li>
+                            <li><strong>Разделы для общения и сотрудничества:</strong> на страницах «О себе» и
+                                «Сотрудничество» собрана вся основная информация о моём опыте, формате работы и быстрые
+                                кнопки для связи в один клик.</li>
+                        </ul>
+
+                        <blockquote>
+                            <p>Сайт продолжает развиваться: со временем здесь будут появляться новые статьи, свежие идеи
+                                и доработки. Осваивайтесь, заглядывайте в игровой зал и пишите, если захотите обсудить
+                                совместный проект или стажировку!</p>
+                        </blockquote>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="kak-rabotayut-html-css-js.html" class="recommended-card">
+                            <img src="../images/kak-rabotayut-html-css-js.webp"
+                                alt="Как работают вместе HTML, CSS и JavaScript" class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Как работают вместе HTML, CSS и JavaScript</h3>
+                            </div>
+                        </a>
+
+                        <a href="podborka-serialov-fantastika-i-kosmos.html" class="recommended-card">
+                            <img src="../images/podborka-serialov-fantastika-i-kosmos.webp"
+                                alt="Подборка сериалов: фантастика, космос и гик-юмор" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Сериалы</span>
+                                <h3 class="card-title">Подборка сериалов: фантастика, космос и гик-юмор</h3>
+                            </div>
+                        </a>
+
+                        <a href="istoriya-girevogo-sporta.html" class="recommended-card">
+                            <img src="../images/istoriya-girevogo-sporta.webp"
+                                alt="История гиревого спорта: от торговых площадей до помоста" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Спорт</span>
+                                <h3 class="card-title">История гиревого спорта: от торговых площадей до помоста
+                                </h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

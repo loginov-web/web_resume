@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <meta name="description"
+        content="Открыт к стажировкам, позиции Junior-разработчика и совместным пет-проектам на Python / Django.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Сотрудничество и стажировки — UFO    Log">
+    <meta property="og:description"
+        content="Ищу позицию стажера или Junior-разработчика, а также команду для создания веб-сервисов и инди-игр.">
+    <meta property="og:image" content="https://loginov-web.github.io/web_resume/assets/images/og-preview.jpg">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Командам и творцам</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/collaboration.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+    <script src="../js/career_contact.js" defer></script>
+</head>
+
+<body data-base-path="../">
+
+    <div data-component="navbar"></div>
+
+    <main>
+        <div class="collab-container">
+
+            <nav class="categories-panel" aria-label="Форматы сотрудничества">
+                <div class="categories-list">
+                    <a href="for_clients.html" class="category-chip">Работодателям</a>
+                    <a href="for_teams.html" class="category-chip category-chip--active">Командам и творцам</a>
+                </div>
+            </nav>
+
+            <header class="collab-header">
+                <h1 class="collab-title">Командам, авторам и творцам</h1>
+                <p class="collab-preview">
+                    Ищу единомышленников для пет-проектов, инди-игр и совместного контента. С удовольствием присоединюсь
+                    как начинающий разработчик, чтобы вместе придумывать, писать код и доводить задумки до релиза. Если
+                    у вас горит идея и нужен дружелюбный напарник — давайте знакомиться!
+                </p>
+            </header>
+
+            <section class="offer-grid">
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Пет-проекты и мини-игры</h2>
+                    <p class="offer-card__text">
+                        С радостью объединюсь с художниками, дизайнерами и авторами идей, чтобы вместе собрать
+                        браузерную игру, полезный веб-инструмент или рабочий прототип.
+                    </p>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Творческие идеи для души</h2>
+                    <p class="offer-card__text">
+                        Люблю нестандартные задумки без скучных рамок: интерактивные страницы, пиксель-арт, небольшие
+                        истории или уютные веб-проекты, которые хочется делать ради удовольствия.
+                    </p>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                            </polygon>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Обмен опытом и идеями</h2>
+                    <p class="offer-card__text">
+                        Всегда рад пообщаться с единомышленниками, поделиться своими находками в коде и нейросетях,
+                        обсудить нестандартные ходы и поучиться друг у друга.
+                    </p>
+                </article>
+            </section>
+
+            <section class="direct-contact-card">
+                <div class="direct-contact__top">
+                    <h2 class="direct-contact__title">Предложить идею или коллаборацию</h2>
+                    <p class="direct-contact__desc">
+                        Напишите пару строк о себе, своей идее или команде. Буду рад познакомиться, обсудить идею и
+                        подумать, чем смогу помочь.
+                    </p>
+                </div>
+
+                <div class="direct-contact__bar">
+                    <div class="email-pill">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>loginov-web@yandex.ru</span>
+                    </div>
+
+                    <button type="button" class="btn-copy-action" id="copyCareerEmailBtn"
+                        data-email="loginov-web@yandex.ru">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span class="js-copy-label">Скопировать почту</span>
+                    </button>
+
+                    <a href="mailto:loginov-web@yandex.ru" class="btn-mailto-outline">
+                        Написать письмо →
+                    </a>
+                </div>
+
+                <p class="direct-contact__hint">
+                    Нажмите «Скопировать почту», чтобы сохранить адрес в буфер обмена в один клик.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <div data-component="footer" data-suffix="_career"></div>
+</body>
+
+</html>

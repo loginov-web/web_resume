@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Информация и FAQ</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/info.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+    <script src="../js/info_tabs.js" defer></script>
+</head>
+
+<body data-base-path="../">
+    <div data-component="navbar"></div>
+
+    <main>
+        <div class="page-container">
+
+            <div data-component="info-nav"></div>
+
+            <section data-tab-panel="about" hidden>
+                <article class="info-card">
+                    <header class="info-card__header">
+                        <h1 class="info-card__title">О проекте</h1>
+                    </header>
+
+                    <div class="rich-content info-content">
+                        <h3>1. О проекте</h3>
+                        <p>Это мой личный сайт-портфолио и пет-проект. Здесь я рассказываю о своем пути в
+                            веб-разработке, показываю проекты и веду блог, где делюсь заметками о коде, спорте и
+                            животных. Сайт сделан для души, практики и знакомства со мной.</p>
+
+                        <h3>2. Использование материалов</h3>
+                        <p>Тексты, дизайн, код и мини-игры на сайте созданы мной, если не указан другой источник.</p>
+                        <ul>
+                            <li><strong>Можно:</strong> делиться ссылками на страницы, вдохновляться для своих учебных
+                                проектов и цитировать заметки с указанием источника.</li>
+                            <li><strong>Нельзя:</strong> копировать сайт целиком и выдавать мои работы или тексты за
+                                свои.</li>
+                        </ul>
+
+                        <h3>3. Характер материалов</h3>
+                        <p>Заметки в блоге — это личные наблюдения, учебные конспекты и мысли по интересам. Материалы
+                            носят ознакомительный характер: они не являются строгими инструкциями или призывами к
+                            действию. Примеры кода и идеи из статей стоит проверять и адаптировать под свои задачи
+                            самостоятельно.</p>
+
+                        <h3>4. Обращение по контактам</h3>
+                        <p>Сайт работает как витрина без личных кабинетов и регистрации. Связаться со мной можно
+                            напрямую по почте — информация из переписки используется исключительно для
+                            ответа на ваше сообщение и обсуждения рабочих или совместных вопросов.</p>
+
+                        <h3>5. Обратная связь</h3>
+                        <p>Сайт постоянно дорабатывается. Если вы заметили ошибку в работе страниц, нашли опечатку или
+                            хотите обсудить сотрудничество — напишите мне на почту, я всегда открыт к диалогу.</p>
+                    </div>
+
+                </article>
+            </section>
+
+            <section data-tab-panel="rules" hidden>
+                <article class="info-card">
+                    <header class="info-card__header">
+                        <h1 class="info-card__title">Правила сайта</h1>
+                    </header>
+
+                    <div class="rich-content info-content">
+                        <p>Настоящие правила определяют порядок использования данного веб-сайта. Заходя на страницы
+                            ресурса, вы соглашаетесь с условиями, описанными ниже.</p>
+
+                        <h3>1. Общие положения</h3>
+                        <p>Сайт является личным некоммерческим портфолио и блогом автора. Ресурс создан для публикации
+                            учебных и пет-проектов по веб-разработке, а также заметок о программировании, спорте и
+                            животных.</p>
+
+                        <h3>2. Интеллектуальная собственность</h3>
+                        <p>Дизайн, программный код, тексты статей, иллюстрации и интерактивные элементы (включая
+                            мини-игры), размещённые на сайте, принадлежат автору проекта, если прямо не указан иной
+                            правообладатель.</p>
+                        <ul>
+                            <li><strong>Разрешается:</strong> просматривать материалы сайта, делиться прямыми ссылками
+                                на страницы и цитировать фрагменты текстов с обязательным указанием активной ссылки на
+                                источник.</li>
+                            <li><strong>Запрещается:</strong> копировать сайт целиком или его отдельные разделы для
+                                создания дубликатов, выдавать материалы сайта за собственные разработки, а также
+                                использовать контент в коммерческих целях без предварительного согласования с автором.
+                            </li>
+                        </ul>
+
+                        <h3>3. Отказ от ответственности</h3>
+                        <p>Все материалы на сайте публикуются «как есть» в ознакомительных целях. Заметки в блоге
+                            отражают личный опыт и субъективное мнение автора, не являются руководством к действию и ни
+                            к чему не призывают. Автор не несёт ответственности за возможные последствия использования
+                            примеров кода, советов или информации из статей в сторонних проектах.</p>
+
+                        <h3>4. Порядок взаимодействия и безопасность</h3>
+                        <p>Посетителям сайта запрещается предпринимать действия, направленные на нарушение нормальной
+                            работы ресурса (попытки взлома, спам-атаки, автоматический парсинг страниц с высокой
+                            нагрузкой). Связь с автором осуществляется исключительно по указанным на сайте контактам
+                            (электронная почта) по вопросам стажировок, работы, совместных проектов или
+                            работы самого сайта.</p>
+
+                        <h3>5. Изменение правил</h3>
+                        <p>Сайт постоянно развивается, поэтому автор оставляет за собой право вносить изменения в
+                            настоящие правила в любое время без предварительного уведомления. Актуальная версия
+                            документа всегда доступна на этой странице.</p>
+                    </div>
+
+                </article>
+            </section>
+
+            <section data-tab-panel="faq">
+                <header class="page-header" style="margin-bottom: 1.75rem;">
+                    <h1 class="page-header__title">Часто задаваемые вопросы</h1>
+                    <p class="page-header__desc">
+                        Ответы на частые вопросы о моем опыте, изучаемом стеке, пет-проектах и форматах общения.
+                    </p>
+                </header>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Какой у вас реальный опыт в разработке?</span>
+                            <svg class="svg-icon faq-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-item__answer rich-content info-content">
+                            <p>Коммерческого опыта в крупных компаниях пока нет — я нахожусь в начале пути, но активно
+                                учусь
+                                через практику. Вместо сухой теории я сразу пишу пет-проекты, разбираюсь в чужом коде,
+                                настраиваю деплой и довожу задачи до рабочего результата.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>С какими задачами к вам можно обратиться?</span>
+                            <svg class="svg-icon faq-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-item__answer rich-content info-content">
+                            <p>Я могу сверстать адаптивный лендинг, собрать многостраничный сайт или разработать базовый
+                                веб-сервис с бэкендом и базой данных (например, на Python / Django). Также готов
+                                подключиться к существующему проекту в качестве стажера или джуниор-разработчика, чтобы
+                                помогать команде с рутинными задачами и учиться на реальном продакшене.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Зачем в списке навыков указаны «Ctrl+C/V» и «AI»?</span>
+                            <svg class="svg-icon faq-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-item__answer rich-content info-content">
+                            <p>Чтобы не делать вид, что я пишу весь код с закрытыми глазами по памяти. В современной
+                                разработке умение быстро найти готовое решение, правильно сформулировать промпт для
+                                нейросети, а главное — понять, как этот код работает, и адаптировать его под проект —
+                                такой
+                                же важный инструмент, как знание синтаксиса языка.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Как вы подходите к решению незнакомых задач?</span>
+                            <svg class="svg-icon faq-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-item__answer rich-content info-content">
+                            <p>Спокойно и по шагам: делю большую задачу на мелкие части, изучаю документацию, ищу
+                                похожие
+                                кейсы и тестирую гипотезы. Если застреваю надолго — умею вовремя сформулировать
+                                конкретный
+                                вопрос и обратиться за советом, а не тратить дни впустую.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Какой формат работы вы ищете?</span>
+                            <svg class="svg-icon faq-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-item__answer rich-content info-content">
+                            <p>Открыт для стажировок, позиции Junior-разработчика (удаленно).</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div data-component="footer" data-suffix="_info"></div>
+</body>
+
+</html>

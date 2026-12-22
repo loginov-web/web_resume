@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <meta name="description"
+        content="Открыт к стажировкам, позиции Junior-разработчика и совместным пет-проектам на Python / Django.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Сотрудничество и стажировки — UFOLog">
+    <meta property="og:description"
+        content="Ищу позицию стажера или Junior-разработчика, а также команду для создания веб-сервисов и инди-игр.">
+    <meta property="og:image" content="https://loginov-web.github.io/web_resume/assets/images/og-preview.jpg">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Работодателям</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/collaboration.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+    <script src="../js/career_contact.js" defer></script>
+</head>
+
+<body data-base-path="../">
+    <div data-component="navbar"></div>
+
+    <main>
+        <div class="collab-container">
+            <nav class="categories-panel" aria-label="Форматы сотрудничества">
+                <div class="categories-list">
+                    <a href="for_clients.html" class="category-chip category-chip--active">Работодателям</a>
+                    <a href="for_teams.html" class="category-chip">Командам и творцам</a>
+                </div>
+            </nav>
+
+            <header class="collab-header">
+                <h1 class="collab-title">Работодателям</h1>
+                <p class="collab-preview">
+                    Ищу позицию стажера или Junior-разработчика в команде, где смогу расти на реальных задачах. Умею
+                    создавать веб-сервисы на Python / Django, разбираться в существующем коде и доводить фичи до
+                    рабочего состояния. Ценю командное время: сначала пробую разобраться сам, но не боюсь вовремя
+                    спросить совет, чтобы не тормозить общий процесс.
+                </p>
+            </header>
+
+            <section class="offer-grid">
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Небольшие проекты с нуля</h2>
+                    <p class="offer-card__text">
+                        Делаю простые сайты и базовый бэкенд на Python / Django, верстаю адаптивные страницы и собираю
+                        проект в аккуратный, рабочий вид.
+                    </p>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Помощь с текущими задачами</h2>
+                    <p class="offer-card__text">
+                        Готов разбираться в существующем коде и брать на себя понятную рутину: верстку новых блоков,
+                        мелкие доработки функционала и поиск простых багов.
+                    </p>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-card__icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="offer-card__title">Стажировка и работа в команде</h2>
+                    <p class="offer-card__text">
+                        Ищу место стажера или Junior-разработчика, но открыт и к разовым посильным задачам. Не боюсь
+                        спрашивать, если застрял, внимательно отношусь к правкам и всегда на связи.
+                    </p>
+                </article>
+            </section>
+
+            <section class="direct-contact-card">
+                <div class="direct-contact__top">
+                    <h2 class="direct-contact__title">Обсудить вакансию</h2>
+                    <p class="direct-contact__desc">
+                        Чтобы быстрее познакомиться, напишите на почту пару строк о компании, команде и задачах, которые
+                        предстоит решать. Стараюсь отвечать как можно быстрее, по мере возможностей.
+                    </p>
+                </div>
+
+                <div class="direct-contact__bar">
+                    <div class="email-pill">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>loginov-web@yandex.ru</span>
+                    </div>
+
+                    <button type="button" class="btn-copy-action" id="copyCareerEmailBtn"
+                        data-email="loginov-web@yandex.ru">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span class="js-copy-label">Скопировать почту</span>
+                    </button>
+
+                    <a href="mailto:loginov-web@yandex.ru" class="btn-mailto-outline">
+                        Открыть почтовый клиент →
+                    </a>
+                </div>
+
+                <p class="direct-contact__hint">
+                    Нажмите «Скопировать почту», чтобы сохранить адрес в буфер обмена в один клик.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <div data-component="footer" data-suffix="_career"></div>
+</body>
+
+</html>

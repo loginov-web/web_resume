@@ -1,0 +1,49 @@
+.game-room-section {
+  background-color: var(--bg-color);
+  padding: 2.5rem 1.25rem 3.5rem 1.25rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-sans);
+}
+
+.game-room__title,
+.game-title {
+  color: var(--title-h1);
+  font-size: 2rem;
+  margin: 0 0 0.35rem 0;
+  font-weight: 700;
+}
+
+.game-score-box {
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.game-canvas-wrapper {
+  width: 100%;
+  max-width: 50rem;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1rem;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  background-color: #111214;
+  border: 2px solid var(--accent-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 1.25rem rgba(76, 175, 80, 0.2);
+  display: block;
+}
+
+.game-controls-hint {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.875rem;
+  font-weight: 600;
+  text-align: center;
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>История гиревого спорта: от торговых площадей до помоста — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">История гиревого спорта: от торговых площадей до помоста</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/istoriya-girevogo-sporta.webp" class="article-image"
+                            alt="Гири и исторический помост">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>Гиря кажется максимально простым снарядом — литой чугунный шар с дужкой, который не менялся
+                            веками. Но за этой простотой стоит богатая история: от старинных русских ярмарок и цирковых
+                            арен XIX века до официального вида спорта с чёткими правилами и мировыми рекордами.
+                            Проследим, как весовая мера превратилась в символ силовой выносливости.</p>
+
+                        <h2>1. Торговые весы и народные забавы</h2>
+                        <p>Само слово «гиря» пришло в русский язык из персидского (<em>«геран»</em> — тяжёлый) ещё во
+                            времена активной торговли со странами Востока. Долгое время гири служили исключительно для
+                            взвешивания товаров на рынках и ярмарках, а их масса измерялась в пудах — отсюда и появились
+                            привычные нам 16, 24 и 32 килограмма (1, 1,5 и 2 пуда).</p>
+                        <p>На народных гуляниях грузчики, кузнецы и купцы любили помериться силой прямо у прилавков: кто
+                            больше раз выжмет двухпудовик одной рукой или перебросит его через плечо. Постепенно к
+                            стихийным состязаниям добавилось жонглирование гирями, которое стало одним из самых
+                            зрелищных номеров на ярмарочных площадях и в цирках.</p>
+
+                        <h2>2. Рождение тяжёлой атлетики в России</h2>
+                        <p>В конце XIX века гиря перекочевала с площадей в спортивные залы. Главную роль в этом сыграл
+                            петербургский врач <strong>Владислав Краевский</strong>, которого по праву называют отцом
+                            русской тяжёлой атлетики. В 1885 году он открыл кружок любителей атлетики, где
+                            систематизировал упражнения с гирями и штангами, ввёл врачебный контроль и доказал, что
+                            силовые тренировки при грамотном подходе укрепляют здоровье.</p>
+                        <p>Именно в этом кружке выросли легендарные русские атлеты и борцы — Георг Гаккеншмидт, Пётр
+                            Крылов и Иван Поддубный, для которых работа с двухпудовыми гирями была основой физической
+                            подготовки.</p>
+
+                        <h2>3. Путь к официальным правилам и двоеборью</h2>
+                        <p>В XX веке гиревой спорт окончательно отделился от тяжёлой атлетики и цирковых выступлений,
+                            превратившись в самостоятельную дисциплину на выносливость:</p>
+                        <ul>
+                            <li><strong>1948 год:</strong> в СССР прошли первые всесоюзные соревнования силачей, где
+                                участники поднимали двухпудовые гири.</li>
+                            <li><strong>1960–1970-е годы:</strong> формируются единые правила, весовые категории
+                                спортсменов и судейские требования к технике фиксации снаряда.</li>
+                            <li><strong>1985 год:</strong> утверждены официальные правила классического двоеборья
+                                (толчок двух гирь от груди и рывок одной гири поочерёдно каждой рукой) с регламентом 10
+                                минут на упражнение, и проведён первый чемпионат СССР.</li>
+                        </ul>
+
+                        <figure class="table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Вес гири</th>
+                                        <th>Мера в пудах</th>
+                                        <th>Традиционный цвет маркировки</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>16 кг</strong></td>
+                                        <td>1 пуд</td>
+                                        <td>Жёлтый</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>24 кг</strong></td>
+                                        <td>1,5 пуда</td>
+                                        <td>Зелёный</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>32 кг</strong></td>
+                                        <td>2 пуда</td>
+                                        <td>Красный</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </figure>
+
+                        <blockquote>
+                            <p>Главное отличие гиревого спорта от работы со штангой в том, что здесь побеждает не
+                                разовое усилие на пару секунд, а умение терпеть, держать ровный темп и дышать на
+                                протяжении всех десяти минут на помосте.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="sport-i-rabota-za-kompyuterom.html" class="recommended-card">
+                            <img src="../images/sport-i-rabota-za-kompyuterom.webp"
+                                alt="Спорт и работа за компьютером: как не засиживаться на месте" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Спорт</span>
+                                <h3 class="card-title">Спорт и работа за компьютером: как не засиживаться на месте</h3>
+                            </div>
+                        </a>
+
+                        <a href="dobro-pozhalovat-na-moj-sajt-portfolio.html" class="recommended-card">
+                            <img src="../images/dobro-pozhalovat.webp"
+                                alt="Добро пожаловать на мой сайт-портфолио: как здесь всё устроено" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Пет-проекты</span>
+                                <h3 class="card-title">Добро пожаловать на мой сайт-портфолио: как здесь всё устроено
+                                </h3>
+                            </div>
+                        </a>
+
+                        <a href="kak-rabotayut-html-css-js.html" class="recommended-card">
+                            <img src="../images/kak-rabotayut-html-css-js.webp"
+                                alt="Как работают вместе HTML, CSS и JavaScript" class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Как работают вместе HTML, CSS и JavaScript</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

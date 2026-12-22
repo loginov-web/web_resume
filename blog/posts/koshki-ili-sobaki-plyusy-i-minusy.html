@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Кошки или собаки: бытовые плюсы и особенности — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Кошки или собаки: бытовые плюсы и особенности</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/koshki-ili-sobaki-plyusy-i-minusy.webp" class="article-image"
+                            alt="Кот и собака">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>Спор о том, кто лучше — кошки или собаки, существует ровно столько же, сколько люди живут бок
+                            о бок с животными. Но на самом деле выбирать здесь приходится не «лучшего» питомца, а ритм
+                            жизни, который ближе лично вам. Разберём самые простые, житейские плюсы и особенности обоих
+                            вариантов — без драмы и попыток кого-то переубедить.</p>
+
+                        <h3>Кошки: уют, тишина и независимость</h3>
+                        <figure class="image image-style-align-right">
+                            <img src="../images/cat-home.webp" alt="Картинка кошки дома" loading="lazy">
+                            <figcaption>Кошка легко подстраивается под спокойный домашний ритм</figcaption>
+                        </figure>
+                        <p>Кошки идеально вписываются в жизнь тех, кто много работает за компьютером, ценит тишину и
+                            любит вечера под пледом. Они не требуют ранних подъёмов ради прогулки в дождь и спокойно
+                            занимают себя днём, пока дома никого нет.</p>
+                        <ul>
+                            <li><strong>Плюсы:</strong> не нужно выгуливать в любую погоду, занимают мало места, тихо
+                                мурчат и создают в квартире ощущение живого уюта.</li>
+                            <li><strong>Бытовые нюансы:</strong> шерсть на тёмной одежде, ночной «тыгыдык» по коридору и
+                                интерес к проводам или комнатным растениям, если вовремя не предложить когтеточку и
+                                игрушки.</li>
+                        </ul>
+
+                        <h3>Собаки: движение, эмоции и компания</h3>
+                        <figure class="image image-style-align-left">
+                            <img src="../images/dog-walk.webp" alt="Бегущий золотистый ретривер на прогулке в парке"
+                                loading="lazy">
+                            <figcaption>Собака превращает обычные прогулки в полезную ежедневную привычку</figcaption>
+                        </figure>
+                        <p>Собака — это неиссякаемый источник радости и отличный повод чаще бывать на свежем воздухе.
+                            Она всегда встречает у двери так, будто вы не виделись целый год, и с удовольствием
+                            поддержит любую поездку на природу или долгую прогулку по парку.</p>
+                        <ul>
+                            <li><strong>Плюсы:</strong> ежедневная активность на улице, искренняя привязанность, лёгкая
+                                обучаемость командам и верный напарник для путешествий.</li>
+                            <li><strong>Бытовые нюансы:</strong> прогулки строго по расписанию утром и вечером, мокрые
+                                лапы после слякоти, базовые тренировки и больше внимания в течение дня.</li>
+                        </ul>
+
+                        <h3>Короткое сравнение по быту</h3>
+                        <p>Если свести всё к простым повседневным вещам, картина выглядит так:</p>
+
+                        <figure class="table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Критерий</th>
+                                        <th>Кошка</th>
+                                        <th>Собака</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Прогулки</strong></td>
+                                        <td>Живёт дома, ходит в лоток</td>
+                                        <td>Нужен выгул 2–3 раза в день</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Режим дня</strong></td>
+                                        <td>Подстраивается под хозяина, много спит</td>
+                                        <td>Любит чёткий график кормления и прогулок</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Общение</strong></td>
+                                        <td>Деликатное, по настроению</td>
+                                        <td>Активное, постоянный контакт</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Поездки</strong></td>
+                                        <td>Легче переносит присмотр дома</td>
+                                        <td>С удовольствием ездит вместе с вами</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </figure>
+
+                        <blockquote>
+                            <p>И кошки, и собаки делают дом по-настоящему тёплым. Главное — честно прикинуть свой
+                                график: хочется ли вам лишний час поспать утром или выйти на бодрую прогулку перед
+                                работой.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="udivitelnyj-mir-koshek-privychki-i-uhod.html" class="recommended-card">
+                            <img src="../images/udivitelnyj-mir-koshek-privychki-i-uhod.webp"
+                                alt="Заметки о кошках: забавные привычки, язык тела и уют дома" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Питомцы</span>
+                                <h3 class="card-title">Заметки о кошках: забавные привычки, язык тела и уют дома</h3>
+                            </div>
+                        </a>
+
+                        <a href="podborka-serialov-fantastika-i-kosmos.html" class="recommended-card">
+                            <img src="../images/podborka-serialov-fantastika-i-kosmos.webp"
+                                alt="Подборка сериалов: фантастика, космос и гик-юмор" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Сериалы</span>
+                                <h3 class="card-title">Подборка сериалов: фантастика, космос и гик-юмор</h3>
+                            </div>
+                        </a>
+
+                        <a href="sport-i-rabota-za-kompyuterom.html" class="recommended-card">
+                            <img src="../images/sport-i-rabota-za-kompyuterom.webp"
+                                alt="Спорт и работа за компьютером: как не засиживаться на месте" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Спорт</span>
+                                <h3 class="card-title">Спорт и работа за компьютером: как не засиживаться на месте</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

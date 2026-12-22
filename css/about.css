@@ -1,0 +1,292 @@
+.about-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto 4rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+}
+
+.profile-hero-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--base-shadow);
+}
+
+.profile-hero__avatar-wrapper {
+  width: 220px;
+  height: 220px;
+  min-width: 220px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.profile-hero__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.profile-hero__avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-placeholder);
+}
+
+.profile-hero__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.profile-hero__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.profile-hero__name {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--title-h1);
+  line-height: 1.2;
+}
+
+.profile-hero__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge--open {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-soft-border);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.status-badge--busy {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.profile-hero__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.profile-detail-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-nav);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.profile-detail-icon {
+  width: 18px;
+  height: 18px;
+  stroke: var(--accent-color);
+}
+
+.profile-detail-link {
+  color: var(--text-nav);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.copy-email-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  margin-left: 0.15rem;
+  background-color: var(--nv-cntrl-hvr);
+  color: var(--accent-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.copy-email-btn:active {
+  background-color: var(--accent-soft-bg-hover);
+  border-color: var(--accent-soft-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-detail-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+  }
+
+  .copy-email-btn:hover {
+    background-color: var(--accent-soft-bg-hover);
+    border-color: var(--accent-soft-border);
+  }
+}
+
+.copy-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.copy-icon--success {
+  display: none;
+  color: var(--accent-color);
+}
+
+.copy-email-btn.is-copied {
+  border-color: var(--accent-soft-border);
+  background-color: var(--accent-soft-bg-hover);
+}
+
+.copy-email-btn.is-copied .copy-icon--default {
+  display: none;
+}
+
+.copy-email-btn.is-copied .copy-icon--success {
+  display: block;
+}
+
+.copy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.25rem 0.6rem;
+  background-color: var(--bg-surface);
+  color: var(--title-h1);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: var(--base-shadow);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+.copy-email-btn.is-copied .copy-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.profile-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: auto;
+}
+
+.btn-primary-green {
+  padding: 0.65rem 1.4rem;
+}
+
+.profile-bio-card {
+  padding: 2rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--base-shadow);
+}
+
+.profile-bio-content {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.about-empty {
+  text-align: center;
+  padding: 3rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .profile-hero-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .profile-hero__top {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-hero__details,
+  .profile-hero__actions {
+    align-items: center;
+  }
+
+  .profile-bio-card {
+    padding: 1.5rem;
+  }
+
+  .profile-bio-content {
+    font-size: 1.1rem;
+  }
+}

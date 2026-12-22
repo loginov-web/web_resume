@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Спорт и работа за компьютером: как не засиживаться на месте — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Спорт и работа за компьютером: как не засиживаться на месте</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/sport-i-rabota-za-kompyuterom.webp" class="article-image"
+                            alt="Рабочее место и разминающийся кот">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>Когда увлекаешься кодом или вёрсткой, время за монитором пролетает незаметно: кажется, что
+                            сел на полчаса поправить пару строк, а за окном уже стемнело. После таких марафонов голова
+                            гудит, а спина и плечи напоминают, что тело создано не только для того, чтобы сидеть в
+                            кресле. Делюсь общими наблюдениями о том, как помогает регулярная физическая активность.</p>
+
+                        <h2>Зачем вообще отрываться от монитора</h2>
+                        <p>Физическая нагрузка для тех, кто много работает за компьютером, — это не гонка за спортивными
+                            рекордами, а способ переключить голову и вернуть телу подвижность. Пока мышцы работают, мозг
+                            отдыхает от бесконечного потока логических задач, а после тренировки нередко само собой
+                            находится решение бага, над которым сидел весь вечер.</p>
+
+                        <h2>Простые ориентиры на каждый день</h2>
+                        <p>У каждого свой ритм, самочувствие и уровень подготовки, поэтому универсальных схем здесь нет
+                            — лучше всего работают простые и посильные привычки, которые не вызывают сопротивления:</p>
+                        <ul>
+                            <li><strong>Короткие паузы в течение дня:</strong> встать из-за стола, пройтись по комнате,
+                                потянуть шею и плечи или просто посмотреть в окно вдаль, чтобы дать глазам сменить
+                                фокус.</li>
+                            <li><strong>Обычная ходьба:</strong> длительные прогулки на свежем воздухе без наушников и
+                                экрана отлично разгружают голову и помогают навести порядок в мыслях.</li>
+                            <li><strong>Домашний минимум инвентаря:</strong> коврик, турник или одна гиря в углу комнаты
+                                снимают главную отговорку про нехватку времени на дорогу до зала.</li>
+                            <li><strong>Регулярность важнее героизма:</strong> спокойная активность пару-тройку раз в
+                                неделю в комфортном темпе приносит куда больше пользы, чем редкие попытки выложиться на
+                                максимум раз в месяц.</li>
+                        </ul>
+
+                        <blockquote>
+                            <p>Спорт и код хорошо дополняют друг друга: и там, и там результат строится на терпении,
+                                системности и умении вовремя сделать паузу, чтобы не перегореть.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="istoriya-girevogo-sporta.html" class="recommended-card">
+                            <img src="../images/istoriya-girevogo-sporta.webp"
+                                alt="История гиревого спорта: от торговых площадей до помоста" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Спорт</span>
+                                <h3 class="card-title">История гиревого спорта: от торговых площадей до помоста</h3>
+                            </div>
+                        </a>
+
+                        <a href="osnovy-python.html" class="recommended-card">
+                            <img src="../images/osnovy-python.webp" alt="Основы Python простыми словами"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Python &amp; Django</span>
+                                <h3 class="card-title">Основы Python простыми словами</h3>
+                            </div>
+                        </a>
+
+                        <a href="koshki-ili-sobaki-plyusy-i-minusy.html" class="recommended-card">
+                            <img src="../images/koshki-ili-sobaki-plyusy-i-minusy.webp"
+                                alt="Кошки или собаки: бытовые плюсы и особенности" class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Питомцы</span>
+                                <h3 class="card-title">Кошки или собаки: бытовые плюсы и особенности</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

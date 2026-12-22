@@ -1,0 +1,194 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <button type="button" class="action-btn burger-btn" id="burgerBtn" aria-label="Открыть меню"
+                aria-expanded="false">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <a href="index.html" class="logo">UF<span data-component="logo-cat"
+                    data-mask-id="nav-cat-cutout"></span>Log</a>
+        </div>
+
+        <div class="nav-drawer-left" id="navDrawerLeft">
+            <div class="drawer-header">
+                <button type="button" class="action-btn close-drawer-btn" data-close-drawer aria-label="Закрыть меню">
+                    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+
+                <button type="button" class="action-btn theme-toggle drawer-theme-btn" aria-label="Смена темы">
+                    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog/">Блог</a>
+                </li>
+                <li class="nav-item">
+                    <a href="games/">Игры</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <span class="dropdown-toggle" id="collabToggle" role="button" tabindex="0">
+                        Сотрудничество
+                        <svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16">
+                            <path d="M7 10l5 5 5-5H7z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="career/for_clients.html" class="nav-dropdown__item">Работодателям</a>
+                        </li>
+                        <li>
+                            <a href="career/for_teams.html" class="nav-dropdown__item">Командам и творцам</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="about/">О себе</a>
+                </li>
+            </ul>
+        </div>
+        <div class="nav-actions">
+            <button type="button" class="action-btn" id="appsBtn" aria-label="Приложения">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" />
+                </svg>
+            </button>
+
+            <div class="apps-dropdown" id="appsDropdown">
+                <div class="drawer-header drawer-header--right">
+                    <button type="button" class="action-btn close-drawer-btn" data-close-drawer
+                        aria-label="Закрыть разделы">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="apps-grid">
+
+                    <a href="blog/" class="app-item">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <span class="app-label">Посты</span>
+                    </a>
+
+                    <a href="faq/" class="app-item">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M22 11.5a9.5 9.5 0 0 1-1 4.25 9.5 9.5 0 0 1-8.5 5.25 9.5 9.5 0 0 1-4.25-1L2 22l2-6.25a9.5 9.5 0 0 1-1-4.25A9.5 9.5 0 0 1 8.25 3 9.5 9.5 0 0 1 12.5 2h.5a9.5 9.5 0 0 1 9 9v.5z">
+                                </path>
+                                <path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.8c0 1.65-2.45 2.45-2.45 2.45"></path>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <span class="app-label">Вопросы</span>
+                    </a>
+
+                    <a href="games/" class="app-item">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="6" y1="12" x2="10" y2="12"></line>
+                                <line x1="8" y1="10" x2="8" y2="14"></line>
+                                <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+                            </svg>
+                        </div>
+                        <span class="app-label">Игры</span>
+                    </a>
+
+                    <a href="career/for_clients.html" class="app-item">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </div>
+                        <span class="app-label">Написать</span>
+                    </a>
+
+                    <button type="button" class="app-item app-item--button" id="appsGarlandToggle"
+                        aria-label="Убрать или вернуть гирлянду" title="Убрать или вернуть новогоднюю гирлянду">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+                                <line class="garland-slash" x1="3" y1="3" x2="21" y2="21"></line>
+                            </svg>
+                        </div>
+                        <span class="app-label">Гирлянда</span>
+                    </button>
+
+                    <div class="app-item app-placeholder">
+                        <div class="app-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </div>
+                        <span class="app-label">Скоро</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="action-btn theme-toggle desktop-theme-btn" aria-label="Смена темы">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+
+            <button type="button" class="action-btn garland-toggle" id="newYearGarlandToggle"
+                aria-label="Новогодняя гирлянда" title="Включить или выключить новогоднюю гирлянду">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 18h6"></path>
+                    <path d="M10 22h4"></path>
+                    <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div data-component="garland"></div>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+</nav>

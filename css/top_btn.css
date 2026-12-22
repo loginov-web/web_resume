@@ -1,0 +1,55 @@
+.back-top {
+  --btn-size: 46px;
+
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 990;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 6px;
+  background-color: var(--accent-color);
+  color: var(--text-badge);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--bx-shdw-btn);
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.5);
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.back-top svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.back-top.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .back-top:hover {
+    background-color: var(--btn-hover);
+    box-shadow: 0 8px 24px var(--accent-glow-md);
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 768px) {
+  .back-top {
+    bottom: 20px;
+    right: 20px;
+  }
+}

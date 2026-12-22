@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Как устроен Django: путь запроса от браузера до базы — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Как устроен Django: путь запроса от браузера до базы</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/kak-ustroen-django.webp" class="article-image" alt="Схема работы сайта">
+                    </div>
+
+                    <div class="article-text rich-content">
+                        <p>После знакомства с чистым Python хочется собрать что-то осязаемое в браузере. Django отлично
+                            подходит для этого: это фреймворк, который берёт на себя рутину вроде работы с базой данных,
+                            маршрутизации и админки.</p>
+
+                        <h2>Архитектура MVT в двух словах</h2>
+                        <p>В Django используется подход <strong>MVT (Model — View — Template)</strong>. Когда
+                            пользователь открывает страницу сайта, запрос проходит три основных этапа:</p>
+
+                        <figure class="table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Компонент</th>
+                                        <th>Файл в проекте</th>
+                                        <th>За что отвечает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Model</strong></td>
+                                        <td><code>models.py</code></td>
+                                        <td>Данные и структура таблиц в базе</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>View</strong></td>
+                                        <td><code>views.py</code></td>
+                                        <td>Приём запроса, логика и сбор данных</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Template</strong></td>
+                                        <td><code>*.html</code></td>
+                                        <td>Итоговая вёрстка с подставленными данными</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </figure>
+
+                        <h2>1. Модель (models.py)</h2>
+                        <p>Вместо того чтобы писать SQL-запросы вручную, мы описываем таблицу как обычный Python-класс.
+                            Например, так выглядит простая модель заметки для блога:</p>
+
+                        <pre><code class="language-python">from django.db import models
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title</code></pre>
+
+                        <h2>2. Представление (views.py)</h2>
+                        <p>Функция во <code>views.py</code> связывает базу данных и HTML-шаблон. Она достаёт все
+                            опубликованные заметки и передаёт их в контекст шаблона:</p>
+
+                        <pre><code class="language-python">from django.shortcuts import render
+from .models import Post
+
+def post_list(request):
+    posts = Post.objects.all().order_by("-created_at")
+    return render(request, "blog/post_list.html", {"posts": posts})</code></pre>
+
+                        <h2>3. Маршрут (urls.py)</h2>
+                        <p>Чтобы Django понял, какую функцию вызывать при переходе по конкретному адресу, связываем URL
+                            с нашей функцией из <code>views.py</code>:</p>
+
+                        <pre><code class="language-python">from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("blog/", views.post_list, name="post_list"),
+]</code></pre>
+
+                        <h2>4. Шаблон (post_list.html)</h2>
+                        <p>На финальном шаге данные попадают в HTML. С помощью шаблонизатора Django мы просто проходимся
+                            циклом по списку заметок и выводим их на страницу:</p>
+
+                        <pre><code class="language-html">&lt;h1&gt;Заметки в блоге&lt;/h1&gt;
+
+{% for post in posts %}
+    &lt;article&gt;
+        &lt;h2&gt;{{ post.title }}&lt;/h2&gt;
+        &lt;p&gt;{{ post.content }}&lt;/p&gt;
+    &lt;/article&gt;
+{% empty %}
+    &lt;p&gt;Пока здесь нет ни одной записи.&lt;/p&gt;
+{% endfor %}</code></pre>
+
+                        <blockquote>
+                            <p>Когда понимаешь эту связку — URL → View → Model → Template — весь Django перестаёт
+                                казаться магией и превращается в понятный конструктор.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="osnovy-python.html" class="recommended-card">
+                            <img src="../images/osnovy-python.webp" alt="Основы Python простыми словами"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Python &amp; Django</span>
+                                <h3 class="card-title">Основы Python простыми словами</h3>
+                            </div>
+                        </a>
+
+                        <a href="osnovy-html.html" class="recommended-card">
+                            <img src="../images/osnovy-html.webp" alt="Основы HTML: как устроена разметка страницы"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Основы HTML: как устроена разметка страницы</h3>
+                            </div>
+                        </a>
+
+                        <a href="dobro-pozhalovat-na-moj-sajt-portfolio.html" class="recommended-card">
+                            <img src="../images/dobro-pozhalovat.webp"
+                                alt="Добро пожаловать на мой сайт-портфолио: как здесь всё устроено" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Пет-проекты</span>
+                                <h3 class="card-title">Добро пожаловать на мой сайт-портфолио: как здесь всё устроено
+                                </h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

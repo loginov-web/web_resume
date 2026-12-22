@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <meta name="description" content="Опыт, изучаемый стек и контакты Python / Fullstack-разработчика.">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="О себе — UFOLog">
+    <meta property="og:description" content="Бэкграунд, стек технологий (Python, Django, HTML/CSS/JS) и резюме в PDF.">
+    <meta property="og:image" content="https://loginov-web.github.io/web_resume/assets/images/og-preview.jpg">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>О себе</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+    <script src="../js/about.js" defer></script>
+</head>
+
+<body data-base-path="../">
+    <div data-component="navbar"></div>
+
+    <main>
+        <div class="about-container">
+            <section class="profile-hero-card">
+                <div class="profile-hero__avatar-wrapper">
+                    <img src="../assets/images/me_avatar.webp" alt="Аватарка меня" class="profile-hero__avatar">
+                </div>
+
+                <div class="profile-hero__info">
+                    <div class="profile-hero__top">
+                        <div>
+                            <h1 class="profile-hero__name">Сергей Логинов</h1>
+                            <p class="profile-hero__title">Fullstack-разработчик</p>
+                        </div>
+
+                        <span class="status-badge status-badge--open">
+                            <span class="status-dot"></span>
+                            Открыт к предложениям
+                        </span>
+                    </div>
+
+                    <div class="profile-hero__details">
+                        <div class="profile-detail-item">
+                            <svg class="svg-icon profile-detail-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <a href="mailto:loginov-web@yandex.ru" class="profile-detail-link"
+                                id="profileEmailLink">loginov-web@yandex.ru</a>
+
+                            <button type="button" class="copy-email-btn" id="copyEmailBtn"
+                                data-email="loginov-web@yandex.ru" title="Скопировать почту"
+                                aria-label="Скопировать почту">
+                                <svg class="svg-icon copy-icon copy-icon--default" viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                                <svg class="svg-icon copy-icon copy-icon--success" viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="copy-tooltip">Скопировано!</span>
+                            </button>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <svg class="svg-icon profile-detail-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <path d="M12 18v-6" />
+                                <polyline points="9 15 12 18 15 15" />
+                            </svg>
+                            <a href="../assets/docs/Loginov_resume.pdf" download class="profile-detail-link">
+                                Скачать резюме (PDF)
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="profile-hero__actions">
+                        <a href="../career/for_clients.html" class="btn-primary-green">
+                            Предложить сотрудничество
+                        </a>
+                        <a href="../blog/" class="btn-primary-green">
+                            Читать блог
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="profile-bio-card">
+                <div class="profile-bio-content rich-content">
+                    <h3>О себе</h3>
+                    <p>Мой бэкграунд — реальное производство и техника: от работы бригадиром в гидрометаллургии и
+                        пирометаллургии до автоматизации швейных производств. Этот опыт дал мне главное —
+                        <strong>системное мышление</strong>, стрессоустойчивость и привычку разбираться в том, как всё
+                        устроено под капотом.
+                    </p>
+                    <blockquote>
+                        <p>Делай что можешь, с тем, что имеешь, там, где ты есть.</p>
+                    </blockquote>
+
+                    <h3>Переход в веб-разработку</h3>
+                    <p>Сейчас я сфокусирован на создании веб-приложений. Мне нравится видеть, как написанный код
+                        превращается в понятный и работающий продукт:</p>
+                    <ul>
+                        <li><strong>Стек технологий:</strong> освоил основы Python, HTML, CSS и JavaScript.</li>
+                        <li><strong>Текущий фокус:</strong> углубляюсь в фреймворк Django и бэкенд-разработку.</li>
+                        <li><strong>Практика:</strong> развиваю этот сайт-портфолио с блогом и разделом мини-игр.</li>
+                    </ul>
+
+                    <h3>Команда и увлечения</h3>
+                    <p>Частая смена обстановки и работа в разных коллективах научили меня быстро вливаться в новую
+                        команду и находить общий язык с людьми. Вне работы люблю книги, поездки и гиревой спорт — он
+                        отлично учит терпению, регулярности и работе на результат.</p>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <div data-component="footer" data-suffix="_career"></div>
+</body>
+
+</html>

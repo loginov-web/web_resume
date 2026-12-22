@@ -1,0 +1,116 @@
+.info-card {
+  padding: 2.25rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--base-shadow);
+}
+
+.info-card__header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.info-card__title {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: var(--title-h1);
+}
+
+.info-card__date {
+  font-size: 0.875rem;
+  color: var(--meta-post-card);
+}
+
+.info-content {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--base-shadow);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.faq-item[open] {
+  border-color: var(--accent-color);
+}
+
+.faq-item__question {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--title-card);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__question:hover {
+  background-color: var(--bg-surface);
+  color: var(--accent-color);
+}
+
+.faq-item__icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+  transition: transform var(--transition-smooth);
+}
+
+.faq-item[open] .faq-item__icon {
+  transform: rotate(180deg);
+  color: var(--accent-color);
+}
+
+.faq-item__answer {
+  padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.info-empty {
+  text-align: center;
+  padding: 3rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .info-card {
+    padding: 1.35rem;
+  }
+
+  .faq-item__question {
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item__answer {
+    padding: 1rem 1.25rem 1.25rem 1.25rem;
+  }
+}

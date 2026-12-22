@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Подборка сериалов: фантастика, космос и гик-юмор — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Подборка сериалов: фантастика, космос и гик-юмор</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>22.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/podborka-serialov-fantastika-i-kosmos.webp" class="article-image"
+                            alt="Шелдон, Доктор и Гарри возле ТАРДИС">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>Иногда после работы с кодом хочется включить что-то про далёкие галактики, путешествия во
+                            времени или просто по-доброму посмеяться над гиковскими шутками. Собрал три отличных
+                            сериала, которые по-разному раскрывают тему фантастики и космоса — от лампового ситкома про
+                            физиков до приключений инопланетянина в глухом городке.</p>
+
+                        <h3>1. «Теория Большого взрыва» (2007–2019)</h3>
+                        <figure class="image image-style-align-right">
+                            <img src="../images/tbbt.webp" alt="Четвёрка друзей из «Теории Большого взрыва» за столом"
+                                loading="lazy">
+                            <figcaption>«Теория Большого взрыва» (2007–2019)</figcaption>
+                        </figure>
+                        <p>Хотя действие здесь разворачивается не на космическом корабле, а в обычной квартире в
+                            Пасадене, духом науки, космоса и фантастики пропитана каждая серия. В центре сюжета —
+                            четверо друзей-учёных: физики-теоретики Шелдон Купер и Леонард Хофстедтер, астрофизик Раджеш
+                            Кутраппали и инженер Говард Воловиц, который в одном из сезонов даже отправляется на МКС.
+                        </p>
+                        <p>Сериал цепляет уютной атмосферой, отсылками к «Звёздным войнам», «Звёздному пути» и комиксам,
+                            а главное — тем, как герои взрослеют, учатся дружить и находить общий язык с обычным миром
+                            за пределами лаборатории.</p>
+
+                        <h3>2. «Доктор Кто» (2005–2025)</h3>
+                        <figure class="image image-style-align-left">
+                            <img src="../images/doctor-who.webp" alt="Десятый Доктор со звуковой отвёрткой у ТАРДИС "
+                                loading="lazy">
+                            <figcaption>«Доктор Кто» (2005–2025)</figcaption>
+                        </figure>
+                        <p>Культовая британская научная фантастика (речь о современной возрождённой эре, стартовавшей в
+                            2005 году). Главный герой — инопланетный Повелитель Времени, называющий себя просто
+                            Доктором. Он путешествует сквозь пространство и время на ТАРДИС — корабле, который снаружи
+                            выглядит как синяя британская полицейская будка 1960-х годов, а внутри оказывается больше,
+                            чем снаружи.</p>
+                        <p>Главная фишка шоу — регенерация: когда Доктор смертельно ранен, он меняет внешность и
+                            характер, оставаясь тем же персонажем. Благодаря этому сериал умеет быть одновременно
+                            смешным, трогательным, пугающим и по-настоящему масштабным.</p>
+
+                        <h3>3. «Засланец из космоса» (2021–2025)</h3>
+                        <figure class="image image-style-align-right">
+                            <img src="../images/resident-alien.webp" alt="Доктор Гарри в зимней парке в горном городке"
+                                loading="lazy">
+                            <figcaption>«Засланец из космоса» (2021–2025)</figcaption>
+                        </figure>
+                        <p>Инопланетянин прилетает на Землю с секретной миссией уничтожить человечество, но его корабль
+                            терпит крушение в заснеженных горах Колорадо. Чтобы не выдать себя, пришелец принимает облик
+                            местного врача Гарри Вендершпигля и вынужден работать в небольшой городской больнице,
+                            попутно пытаясь отыскать обломки своего устройства.</p>
+                        <p>Алан Тьюдик в главной роли творит чудеса: его попытки имитировать человеческие эмоции и
+                            понимать бытовые привычки людей выглядят уморительно. Но за комедией постепенно раскрывается
+                            тёплая история о том, как суровый космический захватчик неожиданно привязывается к людям и
+                            начинает их защищать.</p>
+
+                        <blockquote>
+                            <p>Все три сериала объединяет одна классная черта: за фантастикой, формулами и пришельцами
+                                здесь всегда стоят живые персонажи, дружба и отличный юмор.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="teoriya-bolshogo-vzryva-interesnye-fakty.html" class="recommended-card">
+                            <img src="../images/teoriya-bolshogo-vzryva-interesnye-fakty.webp"
+                                alt="«Теория Большого взрыва»: интересные факты и культовые моменты" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Сериалы</span>
+                                <h3 class="card-title">«Теория Большого взрыва»: интересные факты и культовые моменты
+                                </h3>
+                            </div>
+                        </a>
+
+                        <a href="dobro-pozhalovat-na-moj-sajt-portfolio.html" class="recommended-card">
+                            <img src="../images/dobro-pozhalovat.webp"
+                                alt="Добро пожаловать на мой сайт-портфолио: как здесь всё устроено" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Пет-проекты</span>
+                                <h3 class="card-title">Добро пожаловать на мой сайт-портфолио: как здесь всё устроено
+                                </h3>
+                            </div>
+                        </a>
+
+                        <a href="sport-i-rabota-za-kompyuterom.html" class="recommended-card">
+                            <img src="../images/sport-i-rabota-za-kompyuterom.webp"
+                                alt="Спорт и работа за компьютером: как не засиживаться на месте" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Спорт</span>
+                                <h3 class="card-title">Спорт и работа за компьютером: как не засиживаться на месте</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

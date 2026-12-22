@@ -1,0 +1,150 @@
+.garland-toggle.is-active {
+  color: #f59e0b;
+}
+
+html[data-garland-hidden="true"] .garland-container,
+html[data-garland-hidden="true"] .garland-toggle {
+  display: none !important;
+}
+
+html[data-garland-hidden="true"] #appsGarlandToggle .garland-slash {
+  opacity: 0;
+}
+
+.garland-container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 0.3s ease;
+}
+
+.garland-container.is-off .bulb {
+  animation: none !important;
+  background: #555 !important;
+  box-shadow: none !important;
+  opacity: 0.4;
+}
+
+.garland-wire {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0 10px;
+  width: 100%;
+  min-width: 1200px;
+}
+
+.bulb {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 8px;
+  background: #fff;
+  animation-fill-mode: both;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  width: 6px;
+  height: 5px;
+  background: #2c3e50;
+  border-radius: 2px;
+}
+
+.bulb::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 7px;
+  width: 42px;
+  height: 14px;
+  border-bottom: 2px solid rgba(100, 116, 139, 0.5);
+  border-radius: 50%;
+}
+
+.bulb:nth-child(4n + 1) {
+  background: #ff3b30;
+  box-shadow: 0 4px 16px 2px rgba(255, 59, 48, 0.8);
+  animation-name: flash-red;
+  animation-duration: 4.5s;
+}
+
+.bulb:nth-child(4n + 2) {
+  background: #34c759;
+  box-shadow: 0 4px 16px 2px rgba(52, 199, 89, 0.8);
+  animation-name: flash-green;
+  animation-duration: 5.5s;
+  animation-delay: 1.2s;
+}
+
+.bulb:nth-child(4n + 3) {
+  background: #007aff;
+  box-shadow: 0 4px 16px 2px rgba(0, 122, 255, 0.8);
+  animation-name: flash-blue;
+  animation-duration: 5s;
+  animation-delay: 2.5s;
+}
+
+.bulb:nth-child(4n + 4) {
+  background: #ffcc00;
+  box-shadow: 0 4px 16px 2px rgba(255, 204, 0, 0.8);
+  animation-name: flash-yellow;
+  animation-duration: 4s;
+  animation-delay: 0.7s;
+}
+
+@keyframes flash-red {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+@keyframes flash-green {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+@keyframes flash-blue {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+@keyframes flash-yellow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}

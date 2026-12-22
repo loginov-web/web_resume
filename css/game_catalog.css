@@ -1,0 +1,116 @@
+.games-section {
+  background-color: var(--bg-color);
+  padding: 1.25rem 0 3rem 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+.games-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.games-header {
+  text-align: center;
+  margin: 2.5rem 0;
+  color: var(--title-h1);
+}
+
+.games-header h1 {
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+  gap: 0.65rem;
+}
+
+.games-header h1 svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.games-header p {
+  color: var(--title-p);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+.game-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--base-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+  text-decoration: none;
+  color: inherit;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-hover);
+}
+
+.game-card:hover .game-title {
+  color: var(--accent-color);
+}
+
+.game-image-container {
+  position: relative;
+  width: 100%;
+  height: 13.75rem;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.game-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+.game-content {
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.game-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 0.625rem 0;
+  color: var(--title-card);
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+
+.game-desc {
+  font-size: 0.95rem;
+  color: var(--text-card);
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

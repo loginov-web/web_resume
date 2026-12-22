@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <meta name="description"
+        content="Заметки о веб-разработке на Python и Django, фронтенде, пет-проектах, спорте и жизни.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Блог — UFOLog">
+    <meta property="og:description"
+        content="Практические заметки о программировании, создании пет-проектов и личном опыте.">
+    <meta property="og:image" content="https://loginov-web.github.io/web_resume/assets/images/og-preview.jpg">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Блог</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/blog_controls.css">
+    <link rel="stylesheet" href="../css/top_btn.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+    <script src="../js/blog.js" defer></script>
+    <script src="../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../">
+
+    <div data-component="navbar"></div>
+
+    <main>
+
+        <div class="blog-controls">
+            <div class="categories-panel">
+                <div class="categories-panel__body" id="categoriesBody">
+                    <div class="categories-list">
+                        <a href="#" data-category="all" class="category-chip category-chip--active">
+                            Все публикации
+                        </a>
+                        <a href="#" data-category="python" class="category-chip">
+                            Python &amp; Django
+                        </a>
+                        <a href="#" data-category="frontend" class="category-chip">
+                            Frontend (CSS/JS)
+                        </a>
+                        <a href="#" data-category="serials" class="category-chip">
+                            Сериалы
+                        </a>
+                        <a href="#" data-category="pet" class="category-chip">
+                            Питомцы
+                        </a>
+                        <a href="#" data-category="sport" class="category-chip">
+                            Спорт
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar__section toolbar__section--left">
+                    <div class="filter-switch">
+                        <a href="#" data-sort="new" class="filter-switch__btn is-active">
+                            <svg class="svg-icon filter-switch__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                            </svg>
+                            Свежее
+                        </a>
+                        <a href="#" data-sort="old" class="filter-switch__btn">
+                            <svg class="svg-icon filter-switch__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 15"></polyline>
+                            </svg>
+                            Раннее
+                        </a>
+                    </div>
+                </div>
+
+                <div class="toolbar__section toolbar__section--center">
+                    <form class="search-form">
+                        <div class="search-form__wrapper">
+                            <svg class="svg-icon search-form__icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+
+                            <input type="text" name="q" class="search-form__input" placeholder="Поиск по статьям..."
+                                autocomplete="off">
+
+                            <button type="button" class="search-form__clear" aria-label="Очистить поиск"
+                                title="Очистить">
+                                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="toolbar__section toolbar__section--right">
+                    <div class="view-switcher">
+                        <button type="button" class="view-switcher__btn" id="viewGrid" title="Отображать плиткой">
+                            <svg class="svg-icon dashboard-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                        </button>
+                        <button type="button" class="view-switcher__btn" id="viewList" title="Отображать списком">
+                            <svg class="svg-icon dashboard-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-grid" id="postsContainer">
+
+            <a href="posts/dobro-pozhalovat-na-moj-sajt-portfolio.html" class="post-card post-card--pinned"
+                data-category="frontend" data-date="2026-12-22" data-pinned="true">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mdobro-pozhalovat.webp" alt="Добро пожаловать на мой сайт-портфолио"
+                        class="post-card__image" loading="lazy">
+                    <span class="post-card__badge">Закреплено</span>
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Пет-проекты</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Добро пожаловать на мой сайт-портфолио: как здесь всё устроено</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Краткий путеводитель по сайту: переключатель тем с марсианской палитрой, мгновенный поиск по
+                        блогу и игровой зал с шестью мини-играми на чистом JavaScript.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/osnovy-python.html" class="post-card" data-category="python" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mosnovy-python.webp" alt="Основы Python простыми словами" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Python &amp; Django</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Основы Python простыми словами</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Разбираем базовые кирпичики языка на понятных примерах: переменные, типы данных, списки, циклы,
+                        условия и функции.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/udivitelnyj-mir-koshek-privychki-i-uhod.html" class="post-card" data-category="pet"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mudivitelnyj-mir-koshek-privychki-i-uhod.webp"
+                        alt="Заметки о кошках: забавные привычки, язык тела и уют дома" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Питомцы</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Заметки о кошках: забавные привычки, язык тела и уют дома</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Почему кошки обожают коробки, как расшифровать медленное моргание и какие пять простых правил
+                        делают их жизнь дома спокойной.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/osnovy-javascript.html" class="post-card" data-category="frontend" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mosnovy-javascript.webp" alt="Основы JavaScript: как оживить страницу"
+                        class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Frontend (CSS/JS)</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Основы JavaScript: как оживить страницу</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Первые шаги в скриптах для браузера: переменные const и let, поиск элементов в DOM и реакция на
+                        клики пользователя.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/podborka-serialov-fantastika-i-kosmos.html" class="post-card" data-category="serials"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mpodborka-serialov-fantastika-i-kosmos.webp"
+                        alt="Подборка сериалов: фантастика, космос и гик-юмор" class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Сериалы</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Подборка сериалов: фантастика, космос и гик-юмор</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Три отличных сериала для вечера: «Теория Большого взрыва», «Доктор Кто» и «Засланец из космоса»
+                        — о науке, путешествиях во времени и инопланетянах с чувством юмора.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/sport-i-rabota-za-kompyuterom.html" class="post-card" data-category="sport"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/msport-i-rabota-za-kompyuterom.webp"
+                        alt="Спорт и работа за компьютером: как не засиживаться на месте" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Спорт</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Спорт и работа за компьютером: как не засиживаться на месте</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Общие наблюдения о том, как физическая активность помогает разгрузить голову после долгих часов
+                        за монитором без жёстких программ и героизма.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/kak-ustroen-django.html" class="post-card" data-category="python" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mkak-ustroen-django.webp"
+                        alt="Как устроен Django: путь запроса от браузера до базы" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Python &amp; Django</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Как устроен Django: путь запроса от браузера до базы</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Наглядный разбор архитектуры MVT: как связаны модели, представления, маршруты и HTML-шаблоны на
+                        примере простого блога.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/istoriya-girevogo-sporta.html" class="post-card" data-category="sport" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mistoriya-girevogo-sporta.webp"
+                        alt="История гиревого спорта: от торговых площадей до помоста" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Спорт</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">История гиревого спорта: от торговых площадей до помоста</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Как обычная весовая мера с русских ярмарок превратилась в самостоятельный вид спорта на силовую
+                        выносливость с классическим двоеборьем.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/osnovy-css.html" class="post-card" data-category="frontend" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mosnovy-css.webp" alt="Основы CSS: как работают стили и селекторы"
+                        class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Frontend (CSS/JS)</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Основы CSS: как работают стили и селекторы</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Простыми словами о том, как оформлять элементы на странице: селекторы, отступы в блочной модели
+                        и выравнивание через Flexbox.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/koshki-ili-sobaki-plyusy-i-minusy.html" class="post-card" data-category="pet"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mkoshki-ili-sobaki-plyusy-i-minusy.webp"
+                        alt="Кошки или собаки: бытовые плюсы и особенности" class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Питомцы</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Кошки или собаки: бытовые плюсы и особенности</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Как выбрать питомца под свой график, ритм жизни и домашний уют.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/teoriya-bolshogo-vzryva-interesnye-fakty.html" class="post-card" data-category="serials"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mteoriya-bolshogo-vzryva-interesnye-fakty.webp"
+                        alt="«Теория Большого взрыва»: интересные факты и культовые моменты" class="post-card__image"
+                        loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Сериалы</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">«Теория Большого взрыва»: интересные факты и культовые моменты</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Закулисье культового ситкома: настоящий физик на съёмках, происхождение «Бугагашеньки», тайна
+                        фамилии Пенни и любимые серии гиков.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/osnovy-html.html" class="post-card" data-category="frontend" data-date="2026-12-22"
+                data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mosnovy-html.webp" alt="Основы HTML: как устроена разметка страницы"
+                        class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Frontend (CSS/JS)</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Основы HTML: как устроена разметка страницы</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Разбираемся в базовом каркасе веб-страницы: из чего состоят теги, зачем нужны атрибуты и как
+                        использовать семантику.
+                    </div>
+                </div>
+            </a>
+
+            <a href="posts/kak-rabotayut-html-css-js.html" class="post-card" data-category="frontend"
+                data-date="2026-12-22" data-pinned="false">
+                <div class="post-card__image-wrapper">
+                    <img src="images/mkak-rabotayut-html-css-js.webp" alt="Как работают вместе HTML, CSS и JavaScript"
+                        class="post-card__image" loading="lazy">
+                </div>
+
+                <div class="post-card__content">
+                    <header class="post-card__header">
+                        <div class="post-card__meta">
+                            <span class="post-card__category">Frontend (CSS/JS)</span>
+                            <time class="post-card__date" datetime="2026-12-22">22 дек 2026</time>
+                        </div>
+                        <h2 class="post-card__title">Как работают вместе HTML, CSS и JavaScript</h2>
+                    </header>
+
+                    <div class="post-card__body">
+                        Наглядный разбор трёх китов веб-разработки: как каркас, стили и логика оживляют обычную кнопку
+                        на странице.
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>
