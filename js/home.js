@@ -1,4 +1,15 @@
 function initHomeScroll() {
+  const setAppHeight = () => {
+    const vh = window.visualViewport
+      ? window.visualViewport.height
+      : window.innerHeight;
+    document.documentElement.style.setProperty("--app-height", `${vh}px`);
+  };
+
+  setAppHeight();
+  window.addEventListener("resize", setAppHeight);
+  window.visualViewport?.addEventListener("resize", setAppHeight);
+
   const container = document.querySelector(".scroll-container");
   if (!container) return;
 
