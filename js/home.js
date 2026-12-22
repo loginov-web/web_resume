@@ -68,8 +68,8 @@ function initHomeScroll() {
       });
     },
     {
-      root: null,
-      threshold: 0.25,
+      root: container,
+      threshold: 0.5,
     }
   );
 
