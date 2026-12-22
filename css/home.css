@@ -748,6 +748,14 @@ html[data-theme="light"] .dot {
   .slide-3 .footer-cat-orbit {
     display: none;
   }
+  .scroll-container {
+    height: calc(100svh - 55px);
+    scroll-snap-type: y proximity;
+  }
+
+  .slide {
+    height: calc(100svh - 55px);
+  }
 
   .slide.slide-1 {
     position: relative;
@@ -887,13 +895,12 @@ html[data-theme="light"] .dot {
   }
 
   .slide.slide-3.site-footer {
-  height: auto;
-  min-height: calc(100dvh - 55px);
-  justify-content: flex-start;
-  gap: 1.25rem;
-  padding: 1.25rem 2rem calc(1.75rem + env(safe-area-inset-bottom, 0px)) 1rem;
-  overflow: visible;
-}
+    height: auto;
+    min-height: calc(100svh - 55px);
+    justify-content: space-between;
+    padding: 1rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) 1rem;
+    overflow: visible;
+  }
 
   .slide-3 .site-footer__backdrop {
     background: var(--space-footer-backdrop-mobile);
