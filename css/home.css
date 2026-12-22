@@ -743,18 +743,33 @@ html[data-theme="light"] .dot {
 }
 
 @media (max-width: 992px) {
+  html,
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .scroll-container {
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .slide {
+    height: auto;
+    min-height: calc(100svh - 55px);
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .dots-pagination {
+    display: none;
+  }
+
   .slide-image,
   .cat-orbit,
   .slide-3 .footer-cat-orbit {
     display: none;
-  }
-  .scroll-container {
-    height: calc(100svh - 55px);
-    scroll-snap-type: y proximity;
-  }
-
-  .slide {
-    height: calc(100svh - 55px);
   }
 
   .slide.slide-1 {
@@ -762,7 +777,7 @@ html[data-theme="light"] .dot {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding: 4.5rem 2rem 0 1.25rem;
+    padding: 3.5rem 1.25rem 0 1.25rem;
   }
 
   .slide.slide-1::before {
@@ -852,7 +867,7 @@ html[data-theme="light"] .dot {
 
   .slide-2 {
     gap: 1.25rem;
-    padding: 1rem 2rem 1rem 1rem;
+    padding: 2.5rem 1.25rem;
   }
 
   .skills-title {
@@ -896,10 +911,11 @@ html[data-theme="light"] .dot {
 
   .slide.slide-3.site-footer {
     height: auto;
-    min-height: calc(100svh - 55px);
-    justify-content: space-between;
-    padding: 1rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) 1rem;
-    overflow: visible;
+    min-height: auto;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+    overflow: hidden;
   }
 
   .slide-3 .site-footer__backdrop {
@@ -909,7 +925,7 @@ html[data-theme="light"] .dot {
   .slide-3 .site-footer__hero {
     padding: 0;
     margin-top: 0;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.5rem;
   }
 
   .slide-3 .site-footer__hero-title {
@@ -975,44 +991,5 @@ html[data-theme="light"] .dot {
     width: 100%;
     justify-content: center;
     margin-top: 0.25rem;
-  }
-
-  .dots-pagination {
-    right: 6px;
-    gap: 8px;
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-  }
-}
-
-@media (max-width: 992px) and (max-height: 700px) {
-  .slide-2 {
-    gap: 0.75rem;
-    padding: 0.75rem 1.75rem 0.75rem 0.85rem;
-  }
-
-  .skills-subtitle {
-    display: none;
-  }
-
-  .skills-grid {
-    gap: 8px;
-  }
-
-  .skill-cube {
-    min-height: 50px;
-    padding: 0.55rem 0.75rem;
-  }
-
-  .skill-icon {
-    width: 1.35rem;
-    height: 1.35rem;
-  }
-
-  .skill-name {
-    font-size: 0.9rem;
   }
 }
