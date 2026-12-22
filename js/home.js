@@ -1,15 +1,4 @@
 function initHomeScroll() {
-  const setAppHeight = () => {
-    const vh = window.visualViewport
-      ? window.visualViewport.height
-      : window.innerHeight;
-    document.documentElement.style.setProperty("--app-height", `${vh}px`);
-  };
-
-  setAppHeight();
-  window.addEventListener("resize", setAppHeight);
-  window.visualViewport?.addEventListener("resize", setAppHeight);
-
   const container = document.querySelector(".scroll-container");
   if (!container) return;
 
@@ -20,6 +9,21 @@ function initHomeScroll() {
   let currentSlide = 0;
   let isScrolling = false;
 
+  const syncSlideHeights = () => {
+    const h = container.clientHeight;
+    if (!h) return;
+    slides.forEach((slide) => {
+      slide.style.height = `${h}px`;
+      slide.style.minHeight = `${h}px`;
+      slide.style.maxHeight = `${h}px`;
+    });
+    container.scrollTo({ top: currentSlide * h, behavior: "instant" });
+  };
+
+  syncSlideHeights();
+  window.addEventListener("resize", syncSlideHeights);
+  window.visualViewport?.addEventListener("resize", syncSlideHeights);
+
   const resetToFirstSlide = () => {
     currentSlide = 0;
     container.scrollTo({ top: 0, behavior: "instant" });
@@ -29,7 +33,10 @@ function initHomeScroll() {
 
   resetToFirstSlide();
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) resetToFirstSlide();
+    if (e.persisted) {
+      syncSlideHeights();
+      resetToFirstSlide();
+    }
   });
 
   const goToSlide = (index) => {
@@ -37,9 +44,10 @@ function initHomeScroll() {
     currentSlide = index;
     isScrolling = true;
 
-    slides[index].scrollIntoView({
+    const targetTop = index * container.clientHeight;
+    container.scrollTo({
+      top: targetTop,
       behavior: "smooth",
-      block: "start",
     });
 
     dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
