@@ -887,10 +887,13 @@ html[data-theme="light"] .dot {
   }
 
   .slide.slide-3.site-footer {
-    justify-content: space-between;
-    padding: 1rem 2rem 1rem 1rem;
-    overflow-y: auto;
-  }
+  height: auto;
+  min-height: calc(100dvh - 55px);
+  justify-content: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem 2rem calc(1.75rem + env(safe-area-inset-bottom, 0px)) 1rem;
+  overflow: visible;
+}
 
   .slide-3 .site-footer__backdrop {
     background: var(--space-footer-backdrop-mobile);
