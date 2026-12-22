@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <meta name="description"
+        content="Личный сайт-портфолио и резюме Python / Fullstack-разработчика: пет-проекты, технический блог и встроенные браузерные мини-игры.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UFOLog — Сайт-резюме и пет-проекты разработчика">
+    <meta property="og:description"
+        content="Веб-разработка на Python / Django, технический блог и мини-игры на чистом JavaScript.">
+    <meta property="og:image" content="https://loginov-web.github.io/web_resume/assets/images/og-preview.jpg">
+
+    <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Главная страница</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/garland.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <script src="js/home.js" defer></script>
+    <script src="js/components.js" defer></script>
+    <script src="js/mobile_nav.js" defer></script>
+    <script src="js/theme_garland.js" defer></script>
+</head>
+
+<body>
+
+    <div data-component="navbar"></div>
+
+    <div class="dots-pagination">
+        <div class="dot active" data-slide="0"></div>
+        <div class="dot" data-slide="1"></div>
+        <div class="dot" data-slide="2"></div>
+    </div>
+
+    <main class="scroll-container">
+
+        <section class="slide slide-1">
+
+            <div class="slide-text">
+                <h1>Еще не сеньор, но уже не «Hello, World!»</h1>
+                <p>Стремлюсь делать веб-сервисы универсальными, функциональными и оптимизированными — от адаптивной
+                    верстки
+                    до серверной логики. Расту в профессии через реальную практику и рабочие пет-проекты. Листайте вниз,
+                    чтобы посмотреть стек.</p>
+
+                <a href="blog/" class="prime-btn">Читать блог</a>
+
+            </div>
+
+            <div class="slide-image">
+                <img class="ufo-img" src="assets/images/ufo.webp" alt="Тарелка НЛО">
+
+                <img class="floating-cat" src="assets/images/cat1.webp" alt="Левитирующий кот">
+            </div>
+
+            <div class="slide-mobile-cat">
+                <img class="mobile-cat-img" src="assets/images/cat1.webp" alt="Кот в луче света">
+            </div>
+        </section>
+
+        <section class="slide slide-2">
+
+            <div class="cat-orbit">
+                <img class="bg-zero-gravity-cat" src="assets/images/cat-space.webp" alt="Кот в невесомости">
+            </div>
+
+            <div class="skills-header">
+                <h2 class="skills-title">Изучаемый стек</h2>
+                <p class="skills-subtitle">
+                    Инструменты и технологии, которые я активно осваиваю и сразу применяю на практике при создании
+                    веб-приложений.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-cube row-top">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg><span class="skill-name">Django</span></div>
+                </div>
+                <div class="skill-cube row-top">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg><span class="skill-name">Python</span></div>
+                </div>
+                <div class="skill-cube row-top">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg><span class="skill-name">HTML5</span></div>
+                </div>
+                <div class="skill-cube row-top">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg><span class="skill-name">CSS3</span></div>
+                </div>
+                <div class="skill-cube row-top">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="18" cy="18" r="3"></circle>
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <path d="M18 15V9a4 4 0 0 0-4-4H9"></path>
+                            <line x1="6" y1="9" x2="6" y2="15"></line>
+                        </svg><span class="skill-name">Git</span></div>
+                </div>
+
+                <div class="skill-cube row-bottom">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg><span class="skill-name">JavaScript</span></div>
+                </div>
+                <div class="skill-cube row-bottom">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                        </svg><span class="skill-name">PostgreSQL</span></div>
+                </div>
+                <div class="skill-cube row-bottom">
+                    <div class="skill-content">
+                        <svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                            <path d="M12 5V2.5M1.5 11v4M22.5 11v4"></path>
+                            <circle cx="12" cy="1.8" r="0.8"></circle>
+                            <circle cx="8.5" cy="11.5" r="1"></circle>
+                            <circle cx="15.5" cy="11.5" r="1"></circle>
+                            <path d="M8.5 15.5c1.8 1.8 5.2 1.8 7 0"></path>
+                        </svg>
+                        <span class="skill-name">AI</span>
+                    </div>
+                </div>
+
+                <div class="skill-cube row-bottom">
+                    <div class="skill-content">
+                        <svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span class="skill-name">Ctrl+C/V</span>
+                    </div>
+                </div>
+
+                <div class="skill-cube row-bottom">
+                    <div class="skill-content"><svg class="svg-icon skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="15" x2="23" y2="15"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="15" x2="4" y2="15"></line>
+                        </svg><span class="skill-name">Linux</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="slide slide-3 site-footer">
+
+            <img class="site-footer__bg" src="assets/images/footer-bg.webp" alt="Лунный пейзаж">
+
+            <div class="footer-cat-orbit">
+                <img class="footer-space-cat" src="assets/images/cat-space.webp"
+                    alt="Кот летает на фоне лунного пейзажа">
+            </div>
+
+            <div class="site-footer__backdrop"></div>
+
+            <div class="site-footer__hero">
+                <h2 class="site-footer__hero-title">Обсудим наш следующий проект?</h2>
+                <p class="site-footer__hero-text">
+                    Я открыт для интересных задач, стажировок и совместной работы над веб-проектами. Напишите мне — буду
+                    рад пообщаться, обсудить идеи и применить свои навыки на практике.
+                </p>
+            </div>
+
+            <div class="site-footer__container">
+
+                <div class="site-footer__section site-footer__section--about">
+                    <span class="site-footer__logo">UF<span data-component="logo-cat"
+                            data-mask-id="cat-cutout"></span>Log</span>
+
+                    <p class="site-footer__text">
+                        Личный сайт-резюме. Открыт для стажировок, интересных задач и совместных проектов.
+                    </p>
+                    <p class="site-footer__copyright">&copy; 2026 Сделано с душой (и Ctrl+C/V).</p>
+                </div>
+
+                <div class="site-footer__section">
+                    <h3 class="site-footer__title">Ресурс</h3>
+                    <ul class="site-footer__list">
+                        <li><a href="index.html" class="site-footer__link">Главная страница</a></li>
+                        <li><a href="faq/#about" class="site-footer__link">О проекте</a></li>
+                        <li><a href="about/" class="site-footer__link">Об авторе</a></li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__section">
+                    <h3 class="site-footer__title">Рубрики</h3>
+                    <ul class="site-footer__list">
+                        <li><a href="blog/" class="site-footer__link">Блог</a></li>
+                        <li><a href="games/" class="site-footer__link">Игры</a></li>
+                        <li><a href="career/for_clients.html" class="site-footer__link">Работодателям</a></li>
+                        <li><a href="career/for_teams.html" class="site-footer__link">Командам</a></li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__section">
+                    <h3 class="site-footer__title">Информация</h3>
+                    <ul class="site-footer__list">
+                        <li><a href="faq/#rules" class="site-footer__link">Правила сайта</a></li>
+                        <li><a href="faq/" class="site-footer__link">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__section site-footer__section--contacts">
+                    <h3 class="site-footer__title">Контакты</h3>
+                    <p class="site-footer__text site-footer__text--small">
+                        Свяжитесь со мной по вопросам сотрудничества, предложений или обнаруженных ошибок.
+                    </p>
+
+                    <button type="button" class="site-footer__email-link" data-copy-email="loginov-web@yandex.ru">
+                        <svg class="svg-icon site-footer__email-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>loginov-web@yandex.ru</span>
+                    </button>
+                </div>
+
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>
