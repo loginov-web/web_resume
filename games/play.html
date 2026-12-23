@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#2e161b');
+        }
+    </script>
+
+    <title>Мини-игра</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/garland.css">
+    <link rel="stylesheet" href="../css/game_room_st.css">
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/mobile_nav.js" defer></script>
+    <script src="../js/theme_garland.js" defer></script>
+</head>
+
+<body data-base-path="../">
+
+    <div data-component="navbar"></div>
+
+    <main>
+
+        <div class="games-mobile-stub">
+            <div class="empty-state">
+                <div class="empty-state__media">
+                    <div class="empty-state__svg-mask"
+                        style="-webkit-mask-image: url('../assets/images/gameimg/nogame.svg'); mask-image: url('../assets/images/gameimg/nogame.svg');"
+                        role="img" aria-label="Игры доступны только на ПК"></div>
+                </div>
+
+                <h3 class="empty-state__title">Игры доступны только на ПК</h3>
+
+                <p class="empty-state__text">Мини-игры требуют клавиатуры или мыши для управления. Откройте этот раздел
+                    на компьютере или ноутбуке.</p>
+
+                <a href="../index.html" class="btn-primary empty-state__btn">На главную</a>
+            </div>
+        </div>
+
+        <div class="games-desktop-only">
+            <div class="game-room-section">
+                <h1 class="game-title" id="gameTitle">Загрузка игры...</h1>
+
+                <div class="game-score-box">Счёт: <span id="currentScore">0</span></div>
+
+                <div class="game-canvas-wrapper">
+                    <canvas id="gameCanvas" width="800" height="500"></canvas>
+                </div>
+
+                <div class="game-controls-hint" id="gameControls"></div>
+            </div>
+        </div>
+    </main>
+
+    <div data-component="footer" data-suffix="_game"></div>
+    <script src="minigame/game_common.js"></script>
+</body>
+
+</html>
