@@ -1,68 +1,60 @@
 function initHomeScroll() {
   const container = document.querySelector(".scroll-container");
-  if (!container) return;
+  const track = document.querySelector(".slides-track");
+  if (!container || !track) return;
 
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dots = Array.from(document.querySelectorAll(".dot"));
   const slide2 = document.querySelector(".slide-2");
 
   let currentSlide = 0;
-  let isScrolling = false;
+  let isAnimating = false;
+  let touchStartY = 0;
+  let touchStartX = 0;
 
-  const syncSlideHeights = () => {
-    const h = container.clientHeight;
-    if (!h) return;
-    slides.forEach((slide) => {
-      slide.style.height = `${h}px`;
-      slide.style.minHeight = `${h}px`;
-      slide.style.maxHeight = `${h}px`;
-    });
-    container.scrollTo({ top: currentSlide * h, behavior: "instant" });
-  };
+  const isMenuOpen = () =>
+    Boolean(
+      document.querySelector(
+        ".nav-drawer-left.is-open, .apps-dropdown.is-open, .nav-backdrop.is-open"
+      )
+    );
 
-  syncSlideHeights();
-  window.addEventListener("resize", syncSlideHeights);
-  window.visualViewport?.addEventListener("resize", syncSlideHeights);
-
-  const resetToFirstSlide = () => {
-    currentSlide = 0;
-    container.scrollTo({ top: 0, behavior: "instant" });
-    dots.forEach((dot, i) => dot.classList.toggle("active", i === 0));
-    slide2?.classList.remove("active-slide");
-  };
-
-  resetToFirstSlide();
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) {
-      syncSlideHeights();
-      resetToFirstSlide();
-    }
-  });
-
-  const goToSlide = (index) => {
+  const goToSlide = (index, instant = false) => {
     if (index < 0 || index >= slides.length) return;
     currentSlide = index;
-    isScrolling = true;
+    isAnimating = !instant;
 
-    const targetTop = index * container.clientHeight;
-    container.scrollTo({
-      top: targetTop,
-      behavior: "smooth",
-    });
+    track.style.transition = instant
+      ? "none"
+      : "transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)";
+    track.style.transform = `translate3d(0, -${index * 100}%, 0)`;
 
     dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
 
-    setTimeout(() => {
-      isScrolling = false;
-    }, 650);
+    if (slide2) {
+      slide2.classList.toggle("active-slide", slides[index] === slide2);
+    }
+
+    if (!instant) {
+      setTimeout(() => {
+        isAnimating = false;
+      }, 650);
+    }
   };
+
+  goToSlide(0, true);
+
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) goToSlide(0, true);
+  });
 
   container.addEventListener(
     "wheel",
     (e) => {
+      if (isMenuOpen()) return;
       if (Math.abs(e.deltaY) < 10) return;
       e.preventDefault();
-      if (isScrolling) return;
+      if (isAnimating) return;
 
       const direction = e.deltaY > 0 ? 1 : -1;
       goToSlide(currentSlide + direction);
@@ -70,32 +62,50 @@ function initHomeScroll() {
     { passive: false }
   );
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.target === slide2) {
-          slide2.classList.toggle("active-slide", entry.isIntersecting);
-        }
-
-        if (entry.isIntersecting) {
-          const index = slides.indexOf(entry.target);
-          if (index !== -1) {
-            currentSlide = index;
-            dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
-          }
-        }
-      });
+  container.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
     },
-    {
-      root: container,
-      threshold: 0.5,
-    }
+    { passive: true }
   );
 
-  slides.forEach((slide) => observer.observe(slide));
+  container.addEventListener(
+    "touchend",
+    (e) => {
+      if (isAnimating || isMenuOpen() || e.changedTouches.length !== 1) return;
+
+      const diffY = touchStartY - e.changedTouches[0].clientY;
+      const diffX = touchStartX - e.changedTouches[0].clientX;
+
+      if (Math.abs(diffY) < 40 || Math.abs(diffY) < Math.abs(diffX)) return;
+
+      const direction = diffY > 0 ? 1 : -1;
+      goToSlide(currentSlide + direction);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("keydown", (e) => {
+    if (isAnimating || isMenuOpen()) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+      return;
+    }
+
+    if (e.key === "ArrowDown" || e.key === "PageDown") {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault();
+      goToSlide(currentSlide - 1);
+    }
+  });
 
   dots.forEach((dot) => {
     dot.addEventListener("click", () => {
+      if (isAnimating) return;
       const slideIndex = Number(dot.getAttribute("data-slide"));
       goToSlide(slideIndex);
     });
