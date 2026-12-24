@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#ffffff');
+        }
+    </script>
+
+    <title>Шаблонизатор Django: теги, фильтры и наследование страниц — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Шаблонизатор Django: теги, фильтры и наследование страниц</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>24.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/shablonizator-django-kak-rabotaet.webp" class="article-image"
+                            alt="Шаблонизатор Django: теги, фильтры и наследование страниц">
+                    </div>
+
+                    <div class="article-text rich-content">
+                        <p>Когда сайт состоит из десятка страниц, писать для каждой отдельный HTML-файл с одинаковой
+                            шапкой и подвалом — верный способ запутаться при первой же правке меню. В Django эту
+                            проблему решает встроенный шаблонизатор (DTL): он позволяет подставлять данные из Python
+                            прямо в разметку и собирать страницы из общих блоков, как конструктор.</p>
+
+                        <h2>1. Три главных символа шаблонизатора</h2>
+                        <p>Весь синтаксис шаблонов Django держится всего на трёх конструкциях, которые легко запомнить
+                            по скобкам:</p>
+
+                        <figure class="table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Конструкция</th>
+                                        <th>Название</th>
+                                        <th>Зачем нужна</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>{{ variable }}</code></td>
+                                        <td>Переменная</td>
+                                        <td>Выводит значение, переданное из Python-функции (<code>views.py</code>)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>{% tag %}</code></td>
+                                        <td>Тег</td>
+                                        <td>Запускает логику: цикл <code>for</code>, условие <code>if</code> или
+                                            подключение статики</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>{{ text|filter }}</code></td>
+                                        <td>Фильтр</td>
+                                        <td>Меняет вид значения прямо при выводе (обрезает текст, форматирует дату)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </figure>
+
+                        <h2>2. Вывод списка постов и фильтры</h2>
+                        <p>Представим, что из Python в шаблон передали список статей <code>posts</code>. Чтобы вывести
+                            каждую карточку на страницу, достаточно написать короткий цикл:</p>
+
+                        <pre><code class="language-django">{% for post in posts %}
+    &lt;article class="post-card"&gt;
+        &lt;h2&gt;{{ post.title }}&lt;/h2&gt;
+        &lt;p&gt;{{ post.text|truncatewords:20 }}&lt;/p&gt;
+        &lt;span&gt;Опубликовано: {{ post.created_at|date:"d.m.Y" }}&lt;/span&gt;
+    &lt;/article&gt;
+{% empty %}
+    &lt;p&gt;Пока здесь нет ни одной статьи.&lt;/p&gt;
+{% endfor %}</code></pre>
+
+                        <p>Обратите внимание на тег <code>{% empty %}</code> — он сработает сам, если список окажется
+                            пустым, и избавит от лишних проверок через <code>if</code>.</p>
+
+                        <h2>3. Наследование шаблонов: base.html</h2>
+                        <p>Самая полезная фишка Django-шаблонов — наследование. Вы создаёте один базовый файл
+                            <code>base.html</code> с общим меню, стилями и подвалом, а внутри оставляете пустые «окна»
+                            через <code>{% block content %}</code>.
+                        </p>
+
+                        <pre><code class="language-django">&lt;!-- Файл base.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;title&gt;{% block title %}Мой сайт{% endblock %}&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;Общее меню для всех страниц&lt;/header&gt;
+
+    &lt;main&gt;
+        {% block content %}{% endblock %}
+    &lt;/main&gt;
+
+    &lt;footer&gt;Общий подвал сайта&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                        <p>Теперь любая дочерняя страница (например, страница блога) занимает всего несколько строк и
+                            подставляет только свою уникальную начинку:</p>
+
+                        <pre><code class="language-django">{% extends "base.html" %}
+
+{% block title %}Блог — Мой сайт{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;Свежие заметки&lt;/h1&gt;
+    &lt;p&gt;Этот блок подставится внутрь тега main из base.html.&lt;/p&gt;
+{% endblock %}</code></pre>
+
+                        <blockquote>
+                            <p>Главное правило шаблонов Django: не пытайтесь переносить в HTML сложные вычисления.
+                                Подготовьте данные в Python, а в шаблоне оставьте только аккуратный вывод и базовые
+                                условия.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="kak-ustroen-django.html" class="recommended-card">
+                            <img src="../images/mkak-ustroen-django.webp"
+                                alt="Как устроен Django: путь запроса от браузера до базы" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Python &amp; Django</span>
+                                <h3 class="card-title">Как устроен Django: путь запроса от браузера до базы</h3>
+                            </div>
+                        </a>
+
+                        <a href="tsikly-for-i-while-v-python.html" class="recommended-card">
+                            <img src="../images/mtsikly-for-i-while-v-python.webp"
+                                alt="Циклы for и while в Python: как заставить код повторяться" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Python &amp; Django</span>
+                                <h3 class="card-title">Циклы for и while в Python: как заставить код повторяться</h3>
+                            </div>
+                        </a>
+
+                        <a href="osnovy-html.html" class="recommended-card">
+                            <img src="../images/mosnovy-html.webp" alt="Основы HTML: как устроена разметка страницы"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Основы HTML: как устроена разметка страницы</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>

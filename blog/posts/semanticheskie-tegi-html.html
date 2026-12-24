@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a2c32">
+
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="32x32" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (localStorage.getItem('new_year_garland_hidden') === 'true') {
+            document.documentElement.setAttribute('data-garland-hidden', 'true');
+        }
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', savedTheme === 'dark' ? '#2a2c32' : '#ffffff');
+        }
+    </script>
+
+    <title>Семантические теги в HTML: зачем нужны header, nav, main и footer — Блог</title>
+
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="../../css/garland.css">
+    <link rel="stylesheet" href="../../css/progress.css">
+    <link rel="stylesheet" href="../../css/post_detail.css">
+    <link rel="stylesheet" href="../../css/recommended_st_blog.css">
+    <link rel="stylesheet" href="../../css/top_btn.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/mobile_nav.js" defer></script>
+    <script src="../../js/theme_garland.js" defer></script>
+    <script src="../../js/progress.js" defer></script>
+    <script src="../../js/code-copy.js" defer></script>
+    <script src="../../js/top_btn.js" defer></script>
+</head>
+
+<body data-base-path="../../">
+    <div data-component="navbar"></div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main>
+        <div class="blog-wrapper" id="postsContainer">
+            <div class="blog-container">
+
+                <div class="article-top-bar">
+                    <a href="../index.html" class="btn-back">
+                        <span>←</span> Назад в блог
+                    </a>
+                </div>
+
+                <article class="article-card">
+                    <h1 class="article-title">Семантические теги в HTML: зачем нужны header, nav, main и footer</h1>
+
+                    <div class="article-meta">
+                        <div class="meta-left">
+                            <div class="meta-item" title="Дата публикации">
+                                <svg class="svg-icon meta-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>24.12.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-image-wrapper">
+                        <img src="../images/semanticheskie-tegi-html.webp" class="article-image"
+                            alt="Семантические теги в HTML: зачем нужны header, nav, main и footer">
+                    </div>
+                    <div class="article-text rich-content">
+                        <p>На старте в вёрстке легко впасть в соблазн собирать всю страницу из одинаковых тегов
+                            <code>&lt;div&gt;</code> с разными классами: <code>&lt;div class="header"&gt;</code>,
+                            <code>&lt;div class="menu"&gt;</code>, <code>&lt;div class="footer"&gt;</code>. Визуально
+                            браузер нарисует всё одинаково, но для поисковиков, программ чтения с экрана и самого
+                            разработчика такой код превращается в сплошную кашу. Для порядка в HTML5 придумали
+                            <strong>семантические теги</strong> — блоки со смыслом.
+                        </p>
+
+                        <h2>Главные смысловые блоки страницы</h2>
+                        <p>Семантический тег прямо в своём названии подсказывает браузеру, какую роль играет этот кусок
+                            разметки:</p>
+
+                        <figure class="table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Тег</th>
+                                        <th>За что отвечает на странице</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>&lt;header&gt;</code></td>
+                                        <td>Шапка сайта или верхняя вводная часть отдельной карточки/статьи</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;nav&gt;</code></td>
+                                        <td>Главное меню и навигационные ссылки по разделам сайта</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;main&gt;</code></td>
+                                        <td>Основное уникальное содержимое страницы (используется один раз на страницу)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;section&gt;</code></td>
+                                        <td>Логический раздел страницы со своим заголовком (например, блок рекомендаций)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;article&gt;</code></td>
+                                        <td>Самостоятельная законченная единица контента: пост в блоге, новость или
+                                            карточка</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;aside&gt;</code></td>
+                                        <td>Боковая колонка или дополнительный блок, косвенно связанный с основным
+                                            текстом</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;footer&gt;</code></td>
+                                        <td>Подвал сайта с контактами, копирайтом и дополнительными ссылками</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </figure>
+
+                        <h2>Как это выглядит в живой разметке</h2>
+                        <p>Сравните, насколько читаемым становится каркас страницы, когда вместо десятка вложенных
+                            <code>&lt;div&gt;</code> используются смысловые теги:
+                        </p>
+
+                        <pre><code class="language-html">&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;
+            &lt;a href="/"&gt;Главная&lt;/a&gt;
+            &lt;a href="/blog/"&gt;Блог&lt;/a&gt;
+            &lt;a href="/games/"&gt;Игры&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h1&gt;Заголовок статьи&lt;/h1&gt;
+            &lt;p&gt;Основной текст публикации...&lt;/p&gt;
+        &lt;/article&gt;
+
+        &lt;section&gt;
+            &lt;h2&gt;Возможно, вас заинтересует&lt;/h2&gt;
+            &lt;!-- Карточки похожих статей --&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;© 2026 Личный сайт-портфолио&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+                        <h2>Зачем переходить с div на семантику?</h2>
+                        <ul>
+                            <li><strong>Понятнее код:</strong> открывая файл спустя полгода, вы сразу видите, где шапка,
+                                где основной контент, а где подвал.</li>
+                            <li><strong>Доступность (a11y):</strong> скринридеры умеют быстро перепрыгивать сразу к
+                                <code>&lt;main&gt;</code> или <code>&lt;nav&gt;</code>, не заставляя человека каждый раз
+                                слушать шапку заново.
+                            </li>
+                            <li><strong>Лучше для поиска:</strong> поисковые роботы точнее понимают, какой текст на
+                                странице главный, а какой относится к меню или футеру.</li>
+                        </ul>
+
+                        <blockquote>
+                            <p>Тег <code>&lt;div&gt;</code> никуда не исчез — он по-прежнему нужен как техническая
+                                обёртка для сетки и стилей. Но для крупных смысловых зон страницы всегда лучше брать
+                                <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> и
+                                <code>&lt;footer&gt;</code>.
+                            </p>
+                        </blockquote>
+                    </div>
+
+                    <div class="ai-helper-badge">
+                        <div class="ai-helper-icon">
+                            <svg viewBox="0 0 130 110" fill="currentColor" role="img" aria-label="Силуэт Грогу">
+                                <path
+                                    d="M 65 11 C 74 11, 82 15, 86 21 L 122 18 C 125 18, 125 21, 121 25 L 106 38 C 101 41, 94 42, 87 42 C 90 45, 91 49, 89 52 L 94 60 C 96 63, 95 67, 92 70 L 93 88 C 93 91, 90 93, 86 94 L 92 100 C 93 102, 89 104, 82 104 L 72 104 C 69 104, 68 102, 70 100 L 72 97 L 58 97 L 60 100 C 62 102, 61 104, 58 104 L 48 104 C 41 104, 37 102, 38 100 L 44 94 C 40 93, 37 91, 37 88 L 38 70 C 35 67, 34 63, 36 60 L 41 52 C 39 49, 40 45, 43 42 C 36 42, 29 41, 24 38 L 9 25 C 5 21, 5 18, 8 18 L 44 21 C 48 15, 56 11, 65 11 Z" />
+                            </svg>
+                        </div>
+                        <span class="ai-helper-text">ИИ помогало мне статью эту писать</span>
+                    </div>
+
+                </article>
+
+                <section class="recommended-section">
+                    <h2 class="recommended-title">Возможно, вас заинтересует</h2>
+                    <div class="recommended-grid">
+
+                        <a href="osnovy-html.html" class="recommended-card">
+                            <img src="../images/mosnovy-html.webp" alt="Основы HTML: как устроена разметка страницы"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Основы HTML: как устроена разметка страницы</h3>
+                            </div>
+                        </a>
+
+                        <a href="edinitsy-izmereniya-v-css.html" class="recommended-card">
+                            <img src="../images/medinitsy-izmereniya-v-css.webp"
+                                alt="Единицы измерения в CSS: px, rem, em, % и vh/vw простыми словами"
+                                class="card-image" loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Frontend (CSS/JS)</span>
+                                <h3 class="card-title">Единицы измерения в CSS: px, rem, em, % и vh/vw простыми словами
+                                </h3>
+                            </div>
+                        </a>
+
+                        <a href="podborka-serialov-fantastika-i-kosmos.html" class="recommended-card">
+                            <img src="../images/mpodborka-serialov-fantastika-i-kosmos.webp"
+                                alt="Подборка сериалов: фантастика, космос и гик-юмор" class="card-image"
+                                loading="lazy">
+                            <div class="card-overlay">
+                                <span class="card-category">Сериалы</span>
+                                <h3 class="card-title">Подборка сериалов: фантастика, космос и гик-юмор</h3>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <button id="backToTop" class="back-top" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 4l-8 8h16l-8-8z" fill="currentColor" />
+            </svg>
+        </button>
+    </main>
+
+    <div data-component="footer" data-suffix="_blog"></div>
+</body>
+
+</html>
